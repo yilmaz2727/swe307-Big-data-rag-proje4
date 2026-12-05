@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAU Regulation Assistant</title>
+</head>
+<body>
+    <main>
+        <h1>SAU Regulation Assistant</h1>
+        <form method="post">
+            <label for="question">Question</label><br>
+            <textarea id="question" name="question" rows="4" cols="50"
+                      maxlength="1000" required>{{ question }}</textarea><br>
+
+            <label for="language">Answer language</label>
+            <select id="language" name="language">
+                <option value="en" {% if language == "en" %}selected{% endif %}>English</option>
+                <option value="tr" {% if language == "tr" %}selected{% endif %}>Turkish</option>
+            </select>
+            <button type="submit">Ask</button>
+        </form>
+
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% endif %}
+
+        {% if answer %}
+            <h2>Answer</h2>
+            <p lang="{{ language }}" style="white-space: pre-wrap">{{ answer }}</p>
+        {% endif %}
+
+        {% if sources %}
+            <h2>Retrieved sources</h2>
+            <ul>
+                {% for source in sources %}
+                    <li>{{ source.article }} · {{ source.source }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </main>
+</body>
+</html>
